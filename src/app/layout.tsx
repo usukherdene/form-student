@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const RootLayout = ({ children }: LayoutProps<"/">) => {
   return (
     <html lang="en">
-      <body className="bg-[#09070e] bg-[radial-gradient(ellipse_at_78%_30%,#241336,transparent_46%),radial-gradient(ellipse_at_8%_96%,#1c112d,transparent_42%)] m-0 font-sans text-[#f6f2ff] antialiased scheme-dark">
+      <body className="bg-[#09070e] bg-[radial-gradient(ellipse_at_78%_30%,#241336,transparent_46%),radial-gradient(ellipse_at_8%_96%,#1c112d,transparent_42%)] m-0 font-sans text-[#ffffff] antialiased scheme-dark">
         {children}
         <Toaster richColors position="bottom-right" />
       </body>

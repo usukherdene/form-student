@@ -24,7 +24,7 @@ export const RegisterActions = ({ step, isSubmitting, onBack }: RegisterActionsT
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="bg-[#d9a2b5] text-[#241332] shadow-[0_3px_19px_-9px_#985aff] enabled:hover:brightness-108 flex-1 text-xs font-semibold h-11"
+          className="bg-[#9202CF] text-[#ffffff] shadow-[0_3px_19px_-9px_#985aff] enabled:hover:brightness-108 flex-1 text-xs font-semibold h-11"
         >
           {isSubmitting && <Loader2 className="size-4 animate-spin motion-reduce:animate-none" />}
           {label}

@@ -11,7 +11,7 @@ export const NameInput = ({ name, control }: RegistrationFieldProps<"firstName" 
   const isFirstName = field.name === "firstName";
 
   return (
-    <Field className={fieldState.invalid ? "gap-2 text-[#ff92a7]" : "gap-2"}>
+    <Field className={fieldState.invalid ? "gap-2 text-[#FA0D05]" : "gap-2"}>
       <FieldLabel htmlFor={field.name}>{isFirstName ? "First name" : "Last name"}</FieldLabel>
 
       <div className="relative">

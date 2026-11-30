@@ -14,7 +14,7 @@ export const StepIndicator = ({ step, number }: StepIndicatorProps) => {
       <span
         className={cn(
           "relative z-10 grid size-8 place-items-center rounded-full border border-[#49375c] text-xs font-semibold",
-          step >= number ? "border-[#d9a2b5] bg-[#d9a2b5] text-[#211030] shadow-[0_0_14px_#bc84ff50]" : "border-[#49375c] bg-[#16121d] text-[#c3b7d4]",
+          step >= number ? "border-[#9202CF] bg-[#9202CF] text-[#ffffff] shadow-[0_0_14px_#bc84ff50]" : "border-[#49375c] bg-[#16121d] text-[#ffffff]",
         )}
       >
         {step > number ? <Check size={15} /> : number}

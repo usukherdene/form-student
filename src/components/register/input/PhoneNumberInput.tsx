@@ -9,7 +9,7 @@ export const PhoneNumberInput = ({ name, control }: RegistrationFieldProps<"phon
   const { field, fieldState } = useController({ name, control });
 
   return (
-    <Field className={fieldState.invalid ? "gap-2 text-[#ff92a7]" : "gap-2"}>
+    <Field className={fieldState.invalid ? "gap-2 text-[#FA0D05]" : "gap-2"}>
       <FieldLabel htmlFor={field.name}>Phone number</FieldLabel>
 
       <div className="relative">

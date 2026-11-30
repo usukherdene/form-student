@@ -18,7 +18,7 @@ export const PasswordInput = ({ name, control }: RegistrationFieldProps<"passwor
   const handleTogglePassword = () => setVisible(invertVisibility);
 
   return (
-    <Field className={fieldState.invalid ? "gap-2 text-[#ff92a7]" : "gap-2"}>
+    <Field className={fieldState.invalid ? "gap-2 text-[#FA0D05]" : "gap-2"}>
       <FieldLabel htmlFor={field.name}>{isPassword ? "Password" : "Confirm password"}</FieldLabel>
 
       <div className="relative">

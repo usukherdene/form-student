@@ -35,7 +35,7 @@ export const DateOfBirthInput = ({ name, control }: RegistrationFieldProps<"date
     return date > latestBirthDate() || date < new Date(1900, 0);
   };
   return (
-    <Field className={fieldState.invalid ? "gap-2 text-[#ff92a7]" : "gap-2"}>
+    <Field className={fieldState.invalid ? "gap-2 text-[#FA0D05]" : "gap-2"}>
       <FieldLabel htmlFor={name}>Date of birth</FieldLabel>
 
       <Popover open={open} onOpenChange={handleOpenChange}>

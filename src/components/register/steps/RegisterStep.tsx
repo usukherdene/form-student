@@ -25,9 +25,9 @@ export const RegisterStep = ({ step, form, disabled }: RegisterStepType) => {
   return (
     <>
       <header className="mb-4">
-        <p className="mb-2 text-xs font-semibold tracking-widest text-[#d9a2b5] uppercase">Step {step + 1} of 3</p>
+        <p className="mb-2 text-xs font-semibold tracking-widest text-[#ffffff] uppercase">Step {step + 1} of 3</p>
         <h2 className="text-3xl font-semibold tracking-tight">{title}</h2>
-        <p className="mt-2 text-xs leading-5 text-[#d9a2b5]">{description}</p>
+        <p className="mt-2 text-xs leading-5 text-[#ffffff]">{description}</p>
       </header>
 
       <fieldset disabled={disabled} className="min-w-0">
