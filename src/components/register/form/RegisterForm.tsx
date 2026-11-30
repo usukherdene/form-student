@@ -106,7 +106,7 @@ export const RegisterForm = () => {
             <Button
               type="button"
               onClick={startOver}
-              className="h-11 w-full bg-[linear-gradient(105deg,#b694ff,#e5bdff)] text-[#241332] enabled:hover:brightness-108"
+              className="h-11 w-full bg-[#9202CF] text-[#ffffff] enabled:hover:brightness-108"
             >
               Start over
               <ArrowRight className="shrink-0" size={16} />

@@ -12,8 +12,6 @@ export const RegisterActions = ({ step, loading, onBack }: RegisterActionsType) 
 
   const loadingText = loading ? "Loading..." : label;
 
-  if (loading) label = "Creating profile...";
-
   return (
     <>
       <div className="flex gap-3 mt-4">
@@ -28,7 +26,6 @@ export const RegisterActions = ({ step, loading, onBack }: RegisterActionsType) 
           disabled={loading}
           className="bg-[#9202CF] text-[#ffffff] shadow-[0_3px_19px_-9px_#985aff] enabled:hover:brightness-108 flex-1 text-xs font-semibold h-11"
         >
-          {loading && <Loader2 className="size-4 animate-spin motion-reduce:animate-none" />}
           {label}
           {!loading && <ArrowRight className="shrink-0 size-4" />}
         </Button>
