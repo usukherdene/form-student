@@ -12,8 +12,8 @@ import { RegisterSkeleton } from "./RegisterSkeleton";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { saveProfile, uploadProfileImage } from "@/lib/registrations";
-import { clearDraft, loadDraft, saveDraft } from "@/lib/registration-progress";
+import { saveValues, uploadImage } from "@/lib/cloud-storage";
+import { deleteDraft, loadDraft, saveDraft } from "@/lib/local-stoage";
 
 export const RegisterForm = () => {
   const form = useForm<RegisterValues>({
@@ -49,25 +49,21 @@ export const RegisterForm = () => {
   useEffect(focusStep, [isHydrating, step, setFocus]);
 
   const submit = async (values: RegisterValues) => {
-    setError("");
+    const uploadedImage = values.profileImage;
 
-    try {
-      const file = values.profileImage;
-      if (uploadedImage.current?.file !== file) {
-        uploadedImage.current = { file, pathname: await uploadProfileImage(file) };
-      }
+    const imagePathName = await uploadImage(uploadedImage);
 
-      const { firstName, lastName, email, phoneNumber, dateOfBirth } = values;
-      await saveProfile({ firstName, lastName, email, phoneNumber, dateOfBirth, profileImage: uploadedImage.current.pathname });
+    const { email, firstName, lastName, phoneNumber, dateOfBirth,  } = values;
 
-      uploadedImage.current = null;
-      clearDraft();
-      reset(defaults);
-      setStep(3);
-    } catch (cause) {
-      setError(cause instanceof Error && cause.name !== "ZodError" ? cause.message : "Registration failed. Please try again.");
-    }
-  };
+    await saveValues({ email, firstName, lastName, phoneNumber, dateOfBirth, profileImage: imagePathName }); 
+
+    deleteDraft();
+
+    form.reset(defaults);
+
+    setStep(3);
+  }
+
 
   const startOver = () => {
     setStep(0);
@@ -116,7 +112,7 @@ export const RegisterForm = () => {
               <ArrowRight className="shrink-0" size={16} />
             </Button>
           ) : (
-            <RegisterActions step={step} isSubmitting={isSubmitting} onBack={handleBack} />
+            <RegisterActions step={step} loading={form.formState.isSubmitting} onBack={handleBack} />
           )}
         </form>
       </CardContent>
