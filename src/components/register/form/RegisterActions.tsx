@@ -11,6 +11,7 @@ export const RegisterActions = ({ step, loading, onBack }: RegisterActionsType) 
   let label = step === 2 ? "Create my profile" : "Continue";
 
   const loadingText = loading ? "Loading..." : label;
+  if (step === 2 && loading) label = "Loading...";
 
   return (
     <>
