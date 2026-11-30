@@ -5,7 +5,6 @@ import { Footer } from "@/components/Footer";
 import MoltenMetal from "@/components/animated/MoltenMetal";
 import TechText from "@/components/animated/TechText";
 import GlassSurface from "@/components/animated/GlassSurface";
-import BlobCursor from "@/components/animated/BlobCursor";
 
 const headline = "Every great story\nbegins with a name.\nLet this be the start\nof yours.";
  
@@ -38,30 +37,6 @@ const Home = () => {
           intro
           mouseStrength={0.5}
           paused={false} style={undefined}/>
-</div>
-<div style={{ position: 'absolute', height: '100vh' }} className="width-100vw z-0">
-  <BlobCursor material="chrome"
-        color="#612bbd"
-        blend="normal"
-        size={34}
-        morph={0}
-        morphSpeed={0.4}
-        depth={1}
-        trail={16}
-        lag={0.55}
-        goo={1}
-        stretch={0.6}
-        wobble={1}
-        drip={0}
-        shine={1}
-        splash
-        splashCount={6}
-        splashSpeed={0.5}
-        splashSize={0.5}
-        splashGravity={0}
-        regrow={0.5}
-        shadow={false}
-        hideCursor style={undefined}/>
 </div>
       <header className="relative z-1 flex items-center border-b border-[#cab0ef24] py-2 lg:py-4">
         <Link href="/" className="flex items-center gap-2 text-2xl font-bold tracking-tight">

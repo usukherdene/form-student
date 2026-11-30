@@ -12,7 +12,7 @@ const formFields = z.object({
   email: z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address.")),
   phoneNumber: z.string().regex(/^\d{8}$/, "Enter exactly 8 digits."),
   dateOfBirth: z.iso.date("Choose a valid date."),
-  profileImage: z.file("Choose a profile image."),
+  profileImage: z.file().max( 1024 * 1024, "File size must be less than 1MB."),
   password: z
     .string()
     .min(8, "Use at least 8 characters.")
